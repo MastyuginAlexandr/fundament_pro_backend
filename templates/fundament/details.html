@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'fundament/css/details.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="details-container">
+  <div class="details-card">
+    <div class="details-content">
+      <div class="details-image">
+        <img
+          src="{{ soil.image_url }}"
+          alt="{{ soil.name }}"
+        />
+      </div>
+
+      <div class="details-right">
+        <h1 class="details-title">{{ soil.name }}</h1>
+
+        <div class="parameters-section">
+          <h2 class="section-title">Технические параметры</h2>
+
+          <div class="parameter-item">
+            <div class="parameter-label">
+              Расчётное сопротивление грунта:
+            </div>
+            <div class="parameter-value">{{ soil.resistance }}</div>
+          </div>
+
+          {% if soil.category %}
+          <div class="parameter-item">
+            <div class="parameter-label">Категория плотности:</div>
+            <div class="parameter-value">{{ soil.category }}</div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="description-section">
+          <h2 class="description-title">Описание грунта</h2>
+          <p class="description-text">
+            {{ soil.description }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

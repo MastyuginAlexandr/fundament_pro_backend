@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="main-content">
+  <section class="services-section">
+    <h2 class="services-title">
+      Услуги по расчёту свайных фундаментов для типов грунта
+    </h2>
+
+    <form method="get" action="{% url 'fundament:index' %}" class="search-container">
+      <div class="search-wrapper">
+        <input
+          type="text"
+          name="soil_name"
+          placeholder="Поиск по типу грунта..."
+          value="{{ search_query }}"
+          class="search-input"
+        />
+      </div>
+      <button type="submit" class="search-button">
+        Поиск
+      </button>
+      {% if has_draft %}
+      <a href="{% url 'fundament:foundation' foundation_id=draft_id %}" class="cart-button" title="Корзина">
+      {% else %}
+      <span class="cart-button" style="opacity: 0.5; cursor: not-allowed;" title="Нет активной заявки">
+      {% endif %}
+        <svg class="cart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        {% if cart_count > 0 %}
+        <span class="cart-badge">{{ cart_count }}</span>
+        {% endif %}
+      {% if has_draft %}</a>{% else %}</span>{% endif %}
+    </form>
+  </section>
+  <div class="grid">
+    {% for soil in soil_types %}
+    <div class="soil-card-wrapper">
+      <a href="{% url 'fundament:details' soil_id=soil.id %}" class="soil-card">
+        <div class="soil-card-image">
+          <img src="{{ soil.image_url }}" alt="{{ soil.name }}" />
+        </div>
+        <div class="soil-card-content">
+          <h3 class="soil-card-title">{{ soil.name }}</h3>
+          <p class="soil-card-resistance">{{ soil.resistance }}</p>
+        </div>
+      </a>
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'fundament:add_to_foundation' %}" style="margin-top: 0.5rem;">
+        {% csrf_token %}
+        <input type="hidden" name="soil_id" value="{{ soil.id }}">
+        <button type="submit" style="width: 100%; padding: 0.5rem; background-color: #ff6b35; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;">Добавить в фундамент</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}
+
+
