@@ -1,0 +1,301 @@
+{
+	"info": {
+		"name": "Fundament API - Лабораторная 4",
+		"description": "Коллекция запросов для демонстрации аутентификации и прав доступа",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. GET список заявок без авторизации (401/403)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", ""]
+				},
+				"description": "Попытка получить список заявок без авторизации должна вернуть 401 или 403"
+			}
+		},
+		{
+			"name": "2. POST регистрация пользователя",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"testuser\",\n    \"email\": \"testuser@example.com\",\n    \"first_name\": \"Test\",\n    \"last_name\": \"User\",\n    \"password\": \"testpass123\",\n    \"password_confirm\": \"testpass123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/register/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "register", ""]
+				},
+				"description": "Регистрация нового пользователя"
+			}
+		},
+		{
+			"name": "3. POST вход в систему (создатель)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"testpass123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/login/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "login", ""]
+				},
+				"description": "Вход в систему как создатель. После этого запроса в заголовках будет установлена cookie sessionid"
+			}
+		},
+		{
+			"name": "4. GET список заявок как создатель (только свои)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", ""]
+				},
+				"description": "Получение списка заявок как создатель. Должны вернуться только заявки текущего пользователя. Cookie sessionid должна быть автоматически отправлена."
+			}
+		},
+		{
+			"name": "5. GET список грунтов (без авторизации)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/soils/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", ""]
+				},
+				"description": "Получение списка грунтов доступно без авторизации (только чтение)"
+			}
+		},
+		{
+			"name": "6. POST добавить грунт в заявку (создатель)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/soils/1/add-to-foundation/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", "1", "add-to-foundation", ""]
+				},
+				"description": "Добавление грунта в черновик заявки. Требует авторизации."
+			}
+		},
+		{
+			"name": "7. GET иконка корзины (создатель)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/cart-icon/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "cart-icon", ""]
+				},
+				"description": "Получение информации о черновике текущего пользователя"
+			}
+		},
+		{
+			"name": "8. GET детали заявки (создатель)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", ""]
+				},
+				"description": "Получение детальной информации о заявке. Создатель может видеть только свои заявки."
+			}
+		},
+		{
+			"name": "9. PUT завершить заявку как создатель (403)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"action\": \"complete\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/complete/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", "complete", ""]
+				},
+				"description": "Попытка завершить заявку как создатель должна вернуть 403. Только модератор может завершать заявки."
+			}
+		},
+		{
+			"name": "10. POST выход из системы",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/users/logout/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "logout", ""]
+				},
+				"description": "Выход из системы, завершение сессии"
+			}
+		},
+		{
+			"name": "11. POST регистрация модератора",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"moderator\",\n    \"email\": \"moderator@example.com\",\n    \"first_name\": \"Moderator\",\n    \"last_name\": \"User\",\n    \"password\": \"modpass123\",\n    \"password_confirm\": \"modpass123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/register/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "register", ""]
+				},
+				"description": "Регистрация пользователя, который будет назначен модератором (is_staff=True) через админку Django"
+			}
+		},
+		{
+			"name": "12. POST вход в систему (модератор)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"moderator\",\n    \"password\": \"modpass123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/login/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "login", ""]
+				},
+				"description": "Вход в систему как модератор"
+			}
+		},
+		{
+			"name": "13. GET список заявок как модератор (все)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", ""]
+				},
+				"description": "Получение списка всех заявок (кроме удалённых). Модератор видит все заявки."
+			}
+		},
+		{
+			"name": "14. PUT завершить заявку как модератор (успех)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"action\": \"complete\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/complete/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", "complete", ""]
+				},
+				"description": "Завершение заявки модератором. Должно быть успешно, заявка переходит в статус 'завершён' и рассчитываются total_depth и piles_count."
+			}
+		},
+		{
+			"name": "15. GET список заявок с расчётом (модератор)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", ""]
+				},
+				"description": "Получение списка заявок после завершения. Завершённые заявки должны содержать рассчитанные поля total_depth и piles_count."
+			}
+		},
+		{
+			"name": "16. GET профиль пользователя",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/users/profile/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "profile", ""]
+				},
+				"description": "Получение профиля текущего авторизованного пользователя"
+			}
+		},
+		{
+			"name": "17. PUT обновить профиль",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"newemail@example.com\",\n    \"first_name\": \"Updated\",\n    \"last_name\": \"Name\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/profile/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "profile", ""]
+				},
+				"description": "Обновление профиля текущего пользователя"
+			}
+		}
+	]
+}
+
