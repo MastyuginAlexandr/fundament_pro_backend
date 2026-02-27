@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'fundament/css/calculation.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="calculation-container">
+  <div class="calculation-card">
+    <h1 class="calculation-title">Состав заявки</h1>
+
+    <div class="info-boxes">
+      <div class="info-box">
+        <div class="info-box-label">Номер заявки</div>
+        <div class="info-box-value">#{{ request.id }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-label">Дата создания</div>
+        <div class="info-box-value">{{ request.created_date }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-label">Требуемая нагрузка</div>
+        <input type="text" class="info-box-input" value="{{ request.required_load }}" readonly />
+      </div>
+    </div>
+
+    <div class="items-list">
+      {% for service in request.services %}
+      <div class="item">
+        <div class="item-image">
+          <img
+            src="{{ service.image_url }}"
+            alt="{{ service.name }}"
+          />
+        </div>
+        <div class="item-content">
+          <h3 class="item-title">{{ service.name }}</h3>
+          <div class="item-details">
+            Расчётное сопротивление грунта:
+          </div>
+          <div class="item-resistance">{{ service.resistance }}</div>
+        </div>
+        <div class="item-depth">
+          <div class="item-depth-label">Глубина вхождения сваи</div>
+          <input type="text" class="item-depth-input" value="{{ service.depth }}" readonly />
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="results-section">
+      <div class="results-label">Результат расчёта</div>
+      <div class="results-values">
+        <div class="result-item">
+          <div class="result-value">{{ request.result.total_depth }}м</div>
+          <div class="result-label">Суммарная глубина</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value">{{ request.result.piles_count }}шт</div>
+          <div class="result-label">Количество свай</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
