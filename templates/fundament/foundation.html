@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'fundament/css/foundation.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="foundation-container">
+  <div class="foundation-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <h1 class="foundation-title" style="margin: 0;">Состав фундамента</h1>
+      {% if can_delete %}
+      <form method="post" action="{% url 'fundament:delete_foundation' foundation_id=foundation.id %}" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" style="padding: 0.75rem 1.5rem; background-color: #dc3545; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">Удалить</button>
+      </form>
+      {% endif %}
+    </div>
+
+    <div class="info-boxes">
+      <div class="info-box">
+        <div class="info-box-label">Номер фундамента</div>
+        <div class="info-box-value">#{{ foundation.id }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-label">Дата создания</div>
+        <div class="info-box-value">{{ foundation.created_date }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-label">Требуемая нагрузка</div>
+        <input type="text" class="info-box-input" value="{{ foundation.required_load }}" readonly />
+      </div>
+    </div>
+
+    <div class="items-list">
+      {% for service in foundation.services %}
+      <div class="item">
+        <div class="item-image">
+          <img
+            src="{{ service.image_url }}"
+            alt="{{ service.name }}"
+          />
+        </div>
+        <div class="item-content">
+          <h3 class="item-title">{{ service.name }}</h3>
+          <div class="item-details">
+            Расчётное сопротивление грунта:
+          </div>
+          <div class="item-resistance">{{ service.resistance }}</div>
+        </div>
+        <div class="item-depth">
+          <div class="item-depth-label">Глубина вхождения сваи</div>
+          <input type="text" class="item-depth-input" value="{{ service.depth }}" readonly />
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="results-section">
+      <div class="results-label">Результат расчёта</div>
+      <div class="results-values">
+        <div class="result-item">
+          <div class="result-value">{% if foundation.result.total_depth %}{{ foundation.result.total_depth }}м{% else %}—{% endif %}</div>
+          <div class="result-label">Суммарная глубина</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value">{% if foundation.result.piles_count %}{{ foundation.result.piles_count }}шт{% else %}—{% endif %}</div>
+          <div class="result-label">Количество свай</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

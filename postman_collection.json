@@ -1,0 +1,391 @@
+{
+	"info": {
+		"name": "Fundament API - Лабораторная 3",
+		"description": "Коллекция запросов для тестирования REST API веб-сервиса",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. GET список фундаментов с фильтрами",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/?status=сформирован&formed_at_from=2024-01-01T00:00:00Z",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", ""],
+					"query": [
+						{
+							"key": "status",
+							"value": "сформирован"
+						},
+						{
+							"key": "formed_at_from",
+							"value": "2024-01-01T00:00:00Z"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "2. GET иконка корзины",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/cart-icon/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "cart-icon", ""]
+				}
+			}
+		},
+		{
+			"name": "3. DELETE фундамент если есть",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", ""]
+				}
+			}
+		},
+		{
+			"name": "4. GET список грунтов с фильтром",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/soils/?name=глина",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", ""],
+					"query": [
+						{
+							"key": "name",
+							"value": "глина"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "5. POST новый грунт",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Новый тип грунта\",\n    \"description\": \"Описание нового типа грунта\",\n    \"resistance\": 200,\n    \"category\": \"Тестовая категория\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/soils/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", ""]
+				}
+			}
+		},
+		{
+			"name": "6. POST изображение к грунту",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/soils/{{soil_id}}/image/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", "{{soil_id}}", "image", ""]
+				}
+			}
+		},
+		{
+			"name": "7. POST добавление грунта в фундамент",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/soils/{{soil_id}}/add-to-foundation/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", "{{soil_id}}", "add-to-foundation", ""]
+				}
+			}
+		},
+		{
+			"name": "8. POST добавление другого грунта в фундамент",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/soils/{{soil_id_2}}/add-to-foundation/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "soils", "{{soil_id_2}}", "add-to-foundation", ""]
+				}
+			}
+		},
+		{
+			"name": "9. GET иконка корзины",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/cart-icon/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "cart-icon", ""]
+				}
+			}
+		},
+		{
+			"name": "10. GET фундамент из 2 грунтов",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", ""]
+				}
+			}
+		},
+		{
+			"name": "11. PUT изменение поля м-м",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"depth\": 7.5\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundation-soils/{{foundation_id}}/{{soil_id}}/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundation-soils", "{{foundation_id}}", "{{soil_id}}", ""]
+				}
+			}
+		},
+		{
+			"name": "12. PUT изменение второго грунта в м-м",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"depth\": 6.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundation-soils/{{foundation_id}}/{{soil_id_2}}/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundation-soils", "{{foundation_id}}", "{{soil_id_2}}", ""]
+				}
+			}
+		},
+		{
+			"name": "13. PUT изменение фундамента",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"required_load\": 600.00\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", ""]
+				}
+			}
+		},
+		{
+			"name": "14. PUT завершить черновик ошибка",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"action\": \"complete\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/complete/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", "complete", ""]
+				}
+			}
+		},
+		{
+			"name": "15. PUT сформировать фундамент",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/form/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", "form", ""]
+				}
+			}
+		},
+		{
+			"name": "16. PUT завершить сформированный фундамент",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"action\": \"complete\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/foundations/{{foundation_id}}/complete/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "foundations", "{{foundation_id}}", "complete", ""]
+				}
+			}
+		},
+		{
+			"name": "17. POST регистрация пользователя",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"newuser\",\n    \"email\": \"newuser@example.com\",\n    \"first_name\": \"New\",\n    \"last_name\": \"User\",\n    \"password\": \"password123\",\n    \"password_confirm\": \"password123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/register/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "register", ""]
+				}
+			}
+		},
+		{
+			"name": "18. GET профиль пользователя",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/users/profile/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "profile", ""]
+				}
+			}
+		},
+		{
+			"name": "19. PUT изменение профиля",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"updated@example.com\",\n    \"first_name\": \"Updated\",\n    \"last_name\": \"Name\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/profile/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "profile", ""]
+				}
+			}
+		},
+		{
+			"name": "20. POST логин мок",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/users/login/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "login", ""]
+				}
+			}
+		},
+		{
+			"name": "21. POST логаут мок",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/users/logout/",
+					"host": ["{{base_url}}"],
+					"path": ["api", "users", "logout", ""]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "foundation_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "soil_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "soil_id_2",
+			"value": "2",
+			"type": "string"
+		}
+	]
+}
+
