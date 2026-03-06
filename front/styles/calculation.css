@@ -1,0 +1,290 @@
+/* Calculation Page Styles */
+
+.calculation-container {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+  background-color: #f9fafb;
+}
+
+.calculation-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 10px 15px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.calculation-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #003b7a;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+/* Info Boxes at Top */
+.info-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-box {
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.info-box-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #003b7a;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.info-box-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.4;
+}
+
+.info-box-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #000;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: "Montserrat", -apple-system, Roboto, Helvetica, sans-serif;
+  outline: none;
+}
+
+.info-box-input:focus {
+  outline: 2px solid #003b7a;
+  outline-offset: 0;
+  border-color: #003b7a;
+}
+
+/* Items Section */
+.items-list {
+  margin-bottom: 2rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .item {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.item-image {
+  width: 140px;
+  height: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #003b7a;
+  line-height: 1.56;
+  margin-bottom: 0.5rem;
+}
+
+.item-details {
+  font-size: 14px;
+  color: #000;
+  line-height: 1.43;
+  margin-bottom: 0.5rem;
+}
+
+.item-resistance {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+  line-height: 1.5;
+}
+
+.item-depth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-depth-label {
+  font-size: 14px;
+  color: #000;
+  line-height: 1.43;
+  text-align: right;
+}
+
+.item-depth-input {
+  width: 80px;
+  padding: 0.5rem;
+  border: 1px solid #000;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: "Montserrat", -apple-system, Roboto, Helvetica, sans-serif;
+  outline: none;
+}
+
+.item-depth-input:focus {
+  outline: 2px solid #003b7a;
+  outline-offset: 0;
+  border-color: #003b7a;
+}
+
+/* Results Section */
+.results-section {
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .results-section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.results-label {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f0a22e;
+  line-height: 1.33;
+}
+
+.results-values {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 640px) {
+  .results-values {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.result-item {
+  text-align: center;
+}
+
+.result-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #003b7a;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.result-label {
+  font-size: 14px;
+  color: #003b7a;
+  line-height: 1.14;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .calculation-card {
+    padding: 1.5rem;
+  }
+
+  .calculation-title {
+    font-size: 24px;
+  }
+
+  .info-boxes {
+    grid-template-columns: 1fr;
+  }
+
+  .item-image {
+    width: 120px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 640px) {
+  .calculation-container {
+    padding: 1rem;
+  }
+
+  .calculation-card {
+    padding: 1rem;
+  }
+
+  .calculation-title {
+    font-size: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-boxes {
+    gap: 1rem;
+  }
+
+  .info-box {
+    padding: 1rem;
+  }
+
+  .item {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .item-image {
+    width: 100px;
+    height: 75px;
+  }
+
+  .item-title {
+    font-size: 16px;
+  }
+
+  .results-section {
+    padding: 1rem;
+  }
+
+  .results-label {
+    font-size: 20px;
+  }
+
+  .result-value {
+    font-size: 20px;
+  }
+}
